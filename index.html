@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社媒意向获客系统 · 项目方案</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --line:#e3e6ea; --ink:#1f2937;
+  --sub:#4b5563; --muted:#6b7280; --blue:#185FA5; --bluebg:#E6F1FB;
+  --teal:#0F6E56; --tealbg:#E1F5EE; --amber:#854F0B; --amberbg:#FAEEDA;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:32px 0}
+.brand{padding:0 26px 6px;font-size:17px;font-weight:600;line-height:1.4}
+.brand-sub{padding:0 26px 28px;font-size:12px;color:var(--muted);letter-spacing:2px}
+.sidebar nav a{display:block;padding:9px 26px;color:var(--sub);text-decoration:none;font-size:13px;border-left:3px solid transparent}
+.sidebar nav a:hover{background:var(--bluebg);color:var(--blue);border-left-color:var(--blue)}
+.side-note{margin:30px 20px 0;padding:14px 16px;background:var(--tealbg);border-radius:10px;font-size:12px;color:var(--teal);line-height:1.65}
+.content{flex:1;min-width:0;padding:0 56px 90px;max-width:1180px}
+header{padding:60px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--blue);margin-bottom:12px}
+h1{font-size:32px;margin:0 0 14px;letter-spacing:-.5px;line-height:1.3}
+.lead{font-size:17px;color:var(--sub);margin:0;max-width:820px}
+section{margin-top:52px;scroll-margin-top:24px}
+h2{font-size:22px;margin:0 0 6px;letter-spacing:-.2px;display:flex;align-items:baseline;gap:12px}
+h2 .n{font-size:13px;color:var(--blue);font-weight:600;letter-spacing:1px}
+.sec-desc{color:var(--muted);font-size:13px;margin:0 0 22px}
+h3{font-size:15px;margin:0 0 10px;font-weight:600}
+p{margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-top:16px}
+.card p:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.grid .card{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:18px}
+.grid2 .card{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f9fafb;color:var(--sub);font-weight:600;white-space:nowrap}
+td:first-child{color:var(--sub)}
+tr:last-child td{border-bottom:none}
+.scroll{overflow-x:auto}
+.hl{background:var(--bluebg);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:15px;color:#0C447C;line-height:1.7}
+.tip{background:var(--amberbg);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:14px;color:var(--amber);line-height:1.7}
+ol,ul{margin:8px 0 0;padding-left:22px}
+li{margin-bottom:8px}
+.small{font-size:13px;color:var(--muted)}
+.figure{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:18px}
+.figure svg{display:block;width:100%;height:auto}
+.caption{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:10px;background:var(--tealbg);color:var(--teal);margin-left:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.step{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card)}
+.step .n{font-size:12px;color:var(--blue);letter-spacing:1px;margin-bottom:6px}
+.step .t{font-size:15px;font-weight:600;margin-bottom:6px}
+.step .d{font-size:13px;color:var(--sub);line-height:1.65}
+@media(max-width:960px){
+  .layout{display:block}
+  .sidebar{width:100%;height:auto;position:static;padding:20px 0}
+  .sidebar nav{display:flex;flex-wrap:wrap;padding:0 16px}
+  .sidebar nav a{padding:6px 12px;border-left:none;border-bottom:2px solid transparent}
+  .side-note{display:none}
+  .content{padding:0 24px 70px}
+}
+@media print{
+  .sidebar{display:none}
+  .content{padding:0;max-width:none}
+  .card,.figure,section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">社媒意向获客系统</div>
+  <div class="brand-sub">项目方案</div>
+  <nav>
+    <a href="#s1">01 投资摘要</a>
+    <a href="#s2">02 痛点与机会</a>
+    <a href="#s3">03 产品与链路</a>
+    <a href="#s4">04 意向评分</a>
+    <a href="#s5">05 价值测算</a>
+    <a href="#s6">06 竞争壁垒</a>
+    <a href="#s7">07 合规与风险</a>
+    <a href="#s8">08 实施路线</a>
+    <a href="#s9">09 资源与预算</a>
+  </nav>
+  <div class="side-note">主动找到说"我想买"的人，而不是继续广撒网。</div>
+</aside>
+
+<main class="content">
+
+<header>
+  <div class="kicker">项目方案</div>
+  <h1>社媒意向获客系统</h1>
+  <p class="lead">从抖音、小红书等社媒渠道的公开评论里，找出"在哪里买""我也想吃"这类最直接的意向表达，判断意向高低和地域匹配，再通过官方账号发推文触达，把意向变成成交。系统以私有化部署的方式卖给农产品商家，装在客户自己的公司里。</p>
+</header>
+
+<section id="s1">
+  <h2><span class="n">01</span>投资摘要</h2>
+  <p class="sec-desc">一句话看懂这个项目。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>项目做什么</h3>
+      <p>把社媒评论区里"在哪里买""我也想吃"这类最直接的意向表达，变成一条条可跟进的客户线索。系统自动发现、自动判断、协助触达，并把成交结果收回来继续优化。客户买下这套系统，私有化部署在自己公司使用。</p>
+    </div>
+    <div class="card">
+      <h3>商家的痛点</h3>
+      <p>这些意向评论就公开摆在评论区，但商家只能靠人工一条条刷，覆盖率低、根本跟不过来。投广告又是广撒网，不知道谁真的想买，钱花出去、停投就没了。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">02</span>痛点与机会</h2>
+  <p class="sec-desc">客户为什么愿意为这件事付费。</p>
+  <div class="card">
+    <div class="scroll">
+    <table>
+      <tr><th>商家现在的做法</th><th>问题在哪</th><th>系统怎么解决</th></tr>
+      <tr><td>人工刷评论</td><td>覆盖不到、跟不过来，最想买的人被划走了</td><td>自动采集公开评论，按意向强弱排好序</td></tr>
+      <tr><td>投广告</td><td>广撒网，广告被看到、被点开就要花钱，停投就没了</td><td>直接找已经开口说想买的人</td></tr>
+      <tr><td>全国一起投放</td><td>产品有口味地域差异，很多地方的人本来就不吃</td><td>按地域口味规则排优先级，规则随成交数据持续校准</td></tr>
+      <tr><td>线索随手记</td><td>跟进记录散落，下次还得从头来</td><td>线索入库，成交结果回流，越用越准</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">03</span>产品与链路</h2>
+  <p class="sec-desc">四个环节组成一条完整链路，成交结果再回到前端。</p>
+  <div class="figure">
+    <svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg" role="img">
+      <title>系统四步链路</title>
+      <desc>发现采集、意向分层、官方账号触达、成交回流</desc>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="30" y="38" width="140" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+      <text x="100" y="58" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C">发现与采集</text>
+      <text x="100" y="77" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5">关键词 / 公开评论</text>
+      <path d="M172 66L195 66" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect x="197" y="38" width="140" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+      <text x="267" y="58" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C">意向判断</text>
+      <text x="267" y="77" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5">意向词 + 地域</text>
+      <path d="M339 66L362 66" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect x="364" y="38" width="140" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+      <text x="434" y="58" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">官方账号触达</text>
+      <text x="434" y="77" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">推文 / 私信</text>
+      <path d="M506 66L529 66" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect x="531" y="38" width="140" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+      <text x="601" y="58" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">成交与回流</text>
+      <text x="601" y="77" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">结果反哺判断</text>
+    </svg>
+    <div class="caption">成交结果回到系统，下一次判断更准</div>
+  </div>
+  <div class="card">
+    <h3>系统包含什么</h3>
+    <div class="scroll">
+    <table>
+      <tr><th>模块</th><th>作用</th><th>交付批次</th></tr>
+      <tr><td>内容发现</td><td>按关键词、话题、竞品账号找到相关内容，覆盖抖音与小红书</td><td>第一期</td></tr>
+      <tr><td>评论采集</td><td>通过页面浏览与截图识别，拿到公开评论和公开地域信息，去重入库</td><td>第一期</td></tr>
+      <tr><td>意向判断</td><td>按意图词、地域、互动强弱打分，分成 A / B / C 三类</td><td>第一期</td></tr>
+      <tr><td>线索看板</td><td>按分类、地域、时间查看线索，标记跟进状态，可导出</td><td>第一期</td></tr>
+      <tr><td>触达管理</td><td>官方账号消息模板、发送频率控制、退订记录</td><td>第二期</td></tr>
+      <tr><td>数据回流</td><td>成交结果写回系统，校准意向词和地域规则</td><td>第二期</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">04</span>意向评分</h2>
+  <p class="sec-desc">决定"谁值得跟"，也是这套系统最核心的资产。</p>
+  <div class="steps">
+    <div class="step"><div class="n">看什么 01</div><div class="t">意图词</div><div class="d">"在哪里买""怎么买""求链接""想吃"这类直接表达，以及反复追问产地、价格的行为。</div></div>
+    <div class="step"><div class="n">看什么 02</div><div class="t">地域</div><div class="d">用平台公开的 IP 属地，和产品的口味接受度规则对照，排出先后顺序。规则按实际成交数据持续校准。</div></div>
+    <div class="step"><div class="n">看什么 03</div><div class="t">互动强弱</div><div class="d">评论点赞多不多、是不是多次评论、有没有追问细节，用来区分随口一说和真的想买。</div></div>
+  </div>
+  <div class="card">
+    <h3>分完类怎么用</h3>
+    <div class="scroll">
+    <table>
+      <tr><th>分类</th><th>是什么人</th><th>怎么处理</th></tr>
+      <tr><td>A 类 · 高意向</td><td>明确说了想买，地域也匹配</td><td>优先联系，促成成交</td></tr>
+      <tr><td>B 类 · 潜在</td><td>有兴趣，但没明说要买</td><td>推文和商品主页持续触达</td></tr>
+      <tr><td>C 类 · 观察</td><td>随口互动，或地域不匹配</td><td>不主动联系，留作规则校准</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">05</span>价值测算</h2>
+  <p class="sec-desc">价值不是一次投放的结果，而是客户、规则和复购逐年累积出来的。</p>
+
+  <div class="card">
+    <h3>价值从哪来</h3>
+    <div class="steps">
+      <div class="step"><div class="n">价值 01</div><div class="t">一次沟通</div><div class="d">主动联系说"在哪里买"的人，一次沟通就是一次精准销售，不是碰运气。</div></div>
+      <div class="step"><div class="n">价值 02</div><div class="t">一次推文、一次主页浏览</div><div class="d">官方账号推文和商品主页本身就是宣传。客户看了、收藏了、过几天回来买，价值不只算在当场成交上。</div></div>
+      <div class="step"><div class="n">价值 03</div><div class="t">筛掉不匹配的人</div><div class="d">按地域口味和意向强弱排序，减少无效触达，把精力放在最可能买的人身上。</div></div>
+      <div class="step"><div class="n">价值 04</div><div class="t">客户越攒越黏</div><div class="d">每次触达和成交都回到系统，意向词、地域规则和成交记录逐年累积；客户被持续维护，产品和客户都产生粘性，复购率逐年提高，第二年比第一年更省力气。</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>价值是逐年累积出来的</h3>
+    <p class="small">这里不写具体成交金额。成交额取决于产品、价格、客户维护和复购，提前写死一个数经不起推敲。能说清楚的是机制：客户名单、意向规则和复购记录都留在系统里，逐年叠加，不是每年从零开始。</p>
+    <div class="figure" style="margin-top:16px">
+      <svg viewBox="0 0 680 176" xmlns="http://www.w3.org/2000/svg" role="img">
+        <title>价值逐年累积的机制</title>
+        <desc>第一年建立客户名单，第二年复购叠加，第三年复购稳定、客户池继续扩大</desc>
+        <defs>
+          <marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="24" y="26" width="188" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+        <text x="118" y="50" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C">第一年 · 打底</text>
+        <text x="118" y="71" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5">找到意向客户，建立名单</text>
+        <path d="M214 58L242 58" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar3)"/>
+        <rect x="246" y="26" width="188" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+        <text x="340" y="50" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C">第二年 · 复购叠加</text>
+        <text x="340" y="71" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5">老客户回来买，规则更准</text>
+        <path d="M436 58L464 58" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar3)"/>
+        <rect x="468" y="26" width="188" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+        <text x="562" y="50" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">第三年 · 粘性形成</text>
+        <text x="562" y="71" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">复购稳定，客户池继续扩大</text>
+        <text x="340" y="128" text-anchor="middle" font-size="13" fill="#4b5563">客户名单 ↑　意向与地域规则 ↑　复购率 ↑　成交额逐年叠加</text>
+      </svg>
+    </div>
+    <p class="small" style="margin-top:12px">系统把客户持续维护起来，产品和客户都产生粘性，复购率逐年提高；同时名单和规则越来越准，找新客户的成本越来越低。这两股力量叠在一起，成交额自然是一年比一年高的走势，而不是每年重新买一次流量。</p>
+  </div>
+
+  <div class="card">
+    <h3>和投流、投广告比，区别在哪</h3>
+    <p>两者都可能产生价值，但出发点和目的完全不同：投流是广撒网，不知道水里有没有鱼，也要花时间、花钱去投；这套系统从一开始就是去找那些已经开口说"想买""在哪买"的人。</p>
+    <div class="scroll">
+    <table>
+      <tr><th>对比项</th><th>投流 / 投广告</th><th>这套系统</th></tr>
+      <tr><td>出发点</td><td>广撒网，先把广告投出去，不知道谁会买</td><td>目标明确，只找已经开口说想买的人</td></tr>
+      <tr><td>对象</td><td>不挑人，广告被看到的人越多越好</td><td>先看评论里的意向信号，再决定联系谁</td></tr>
+      <tr><td>没鱼的时候</td><td>照样花钱、花时间，停投才有结果</td><td>先看到意向再行动，不做无效覆盖</td></tr>
+      <tr><td>费用性质</td><td>持续投放费用，花出去就是成本</td><td>一次建设投入，是一笔可反复使用的杠杆</td></tr>
+      <tr><td>沉淀</td><td>投放数据留在平台，停投归零</td><td>客户名单、意向词、地域规则留在自己系统里</td></tr>
+      <tr><td>长期</td><td>每年重新花钱买流量</td><td>系统一直在，客户和规则越攒越多</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="hl">投流是在不确定的池子里碰机会，这套系统是在确定的意向里促成成交。两者的意义都能产生价值，但一个是花出去的成本，一个是能反复放大的杠杆。</div>
+
+  <div class="card">
+    <h3>投一次广告到底要花多少钱（大白话版）</h3>
+    <p class="small">先说清楚两件事：平台广告主要两种收费方式——<strong>有人点一次广告，就付一次钱</strong>；或者<strong>广告被看到 1,000 次，付一次钱</strong>。开户时要先往账户里存一笔钱，这叫<strong>预存</strong>，它不是押金、也不是手续费，就是广告费本身，广告花费从这笔钱里扣，扣完要继续充。<strong>表中加粗数是每月花费，并折合出每年花费；预存金额和一次性最低消费写在"最低要准备多少钱"一栏。</strong></p>
+    <div class="scroll">
+    <table>
+      <tr><th>渠道</th><th>钱是怎么花掉的</th><th>预存和最低要准备多少钱</th><th>一个月正常要花多少</th></tr>
+      <tr>
+        <td>小红书<br>刷到的位置</td>
+        <td>广告夹在刷到的内容里，有人点一次就付一次钱：普通商品一次 0.8–3 元，美妆母婴 2–8 元。按看到次数算，看到 1,000 次付 15–30 元。</td>
+        <td>专业号认证 600 元/年（认证费，单独交，不算预存）；聚光账户<strong>预存 5,000 元起</strong>，这笔钱是广告费本身。按普通商品点一次 0.8–3 元算，5,000 元大约能换来 1,600–6,000 次点击，花完要继续充。</td>
+        <td><strong>1.5 万–3 万元/月</strong><br>折合 18 万–36 万元/年</td>
+      </tr>
+      <tr>
+        <td>小红书<br>搜索结果</td>
+        <td>有人搜关键词时，广告排在结果前面，点一次付一次：冷门词 0.5–3 元，热门词 3–15 元，特别热的词 15–30 元。</td>
+        <td>和上面共用同一个聚光账户，<strong>不用另外预存</strong>，搜索花费从同一笔预存里扣。</td>
+        <td>和上面的月费一起算，单看搜索没有固定的月费。</td>
+      </tr>
+      <tr>
+        <td>小红书薯条<br>推单条笔记</td>
+        <td>挑一条笔记推给更多人看，看到 1,000 次付 20–50 元。</td>
+        <td>75 元是推一次的最低消费，<strong>不用预存</strong>，按次买，也不是月费。按每天推一次算，一个月约 2,250 元，一年约 2.7 万元。</td>
+        <td><strong>900–2,250 元/月</strong><br>折合 225–525 元/周（一周推三次到每天推一次）</td>
+      </tr>
+      <tr>
+        <td>抖音<br>刷到的位置</td>
+        <td>广告出现在刷到的视频里，点一次 0.2 元起，电商类一次 0.5–2 元；有人留下电话或表单，一条 20–50 元。</td>
+        <td>官方渠道<strong>预存 1 万元</strong>，代理渠道<strong>预存 5,000 元</strong>，都是广告费本身、不是押金。按电商点一次 0.5–2 元算，1 万元能换来 5,000–2 万次点击，扣完继续充。</td>
+        <td><strong>约 1.5 万元/月</strong><br>按每天 500 元算，折合约 18 万元/年</td>
+      </tr>
+      <tr>
+        <td>百度<br>搜索结果</td>
+        <td>有人搜关键词时，广告排在结果前面，平均点一次约 3.2 元；冷门词 1–3 元，热门词一线城市 30 元、三四线 8 元。</td>
+        <td>官方渠道<strong>预存 5,000 元</strong>，代理渠道<strong>预存 3,000–5,000 元</strong>。按点一次 3.2 元算，5,000 元大约能点 1,560 次，每天点 50–100 次的话，半个月到一个月就花完，花完再充。</td>
+        <td><strong>0.9 万–3 万元/月</strong><br>折合 10.8 万–36 万元/年</td>
+      </tr>
+      <tr>
+        <td>微信朋友圈</td>
+        <td>广告出现在朋友圈里，看到 1,000 次付 30 元以上，核心城市 100–600 元；一次性包下固定位置，5 万元起。</td>
+        <td>竞价投放按天设预算，<strong>1,000 元/天起</strong>（公开报价未列预存门槛）；一次性包固定位置 <strong>5 万元起</strong>，属于买断，和预存是两回事。</td>
+        <td><strong>约 3 万元/月</strong><br>按每天 1,000 元算，折合约 36 万元/年</td>
+      </tr>
+      <tr>
+        <td>微信视频号<br>小程序广告</td>
+        <td>广告出现在视频号或小程序里，点一次 0.5 元起；看到 1,000 次付 40–120 元。</td>
+        <td>账户<strong>预存 1,000–5,000 元</strong>广告费，每天最低花 100 元；预存款用完需再充。</td>
+        <td><strong>约 3,000 元/月</strong><br>按每天 100 元算，折合约 3.6 万元/年</td>
+      </tr>
+    </table>
+    </div>
+    <p class="small" style="margin-top:12px">这些是 2026 年公开报价和行业公开数据。不同商品、城市、投放时段价格会上下浮动，但都按上面两种方式计费；花出去的钱买到的是曝光和点击，不保证有人买。</p>
+  </div>
+
+  <div class="card">
+    <h3>预存到底是什么</h3>
+    <p class="small">开户时先存进广告账户的一笔钱，叫<strong>预存</strong>。它是广告费本身，不是押金、不是手续费：广告每被点一次或看到一次，就从这笔钱里扣，扣完要接着充。下面是各平台公开的预存门槛，官方渠道和代理渠道不一样。</p>
+    <div class="scroll">
+    <table>
+      <tr><th>渠道</th><th>官方渠道预存</th><th>代理渠道预存</th><th>另外要交的钱</th></tr>
+      <tr><td>小红书聚光</td><td>5,000 元起</td><td>公开报价未列出</td><td>专业号认证 600 元/年，单独交，不算预存</td></tr>
+      <tr><td>抖音</td><td>1 万元</td><td>5,000 元</td><td>无单独认证费</td></tr>
+      <tr><td>百度推广</td><td>5,000 元</td><td>3,000–5,000 元</td><td>无单独认证费</td></tr>
+      <tr><td>微信视频号 / 小程序广告</td><td>1,000–5,000 元</td><td>公开报价未列出</td><td>每天最低花 100 元</td></tr>
+      <tr><td>小红书薯条</td><td>不用预存，75 元/次起</td><td>—</td><td>按次买，不设账户门槛</td></tr>
+      <tr><td>微信朋友圈</td><td>公开报价未列预存门槛，1,000 元/天起</td><td>—</td><td>包固定位置 5 万元起，属于买断</td></tr>
+    </table>
+    </div>
+    <ol style="margin-top:14px">
+      <li><strong>预存只是开户门槛，不是一年总花费。</strong>存 5,000 元进去，按点一次 3 元算，大约点 1,600 次就花完了。真正一年要花多少，看上面的月费栏——十几万到几十万。</li>
+      <li><strong>认证费和买断位不算预存。</strong>小红书认证 600 元/年是直接交的；朋友圈包位置 5 万元起是一次性买断。这两笔钱不会退回来，也不是广告费余额。</li>
+      <li><strong>代理渠道门槛低，但账户仍在平台上。</strong>抖音官方 1 万、代理 5 千；百度官方 5 千、代理 3 千–5 千。投放花费照常从账户里扣。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>只展示品牌的广告位年费</h3>
+    <p class="small">这类位置只做曝光、看不到具体客户是谁，按年或按天买断。以下为公开挂牌价与拍卖成交参考价。</p>
+    <div class="scroll">
+    <table>
+      <tr><th>广告位形式</th><th>位置 / 规格</th><th>费用</th></tr>
+      <tr><td>高速落地广告牌</td><td>收费站出口圆盘</td><td>10 万元/年</td></tr>
+      <tr><td>高速枢纽广告位</td><td>枢纽立交</td><td>15 万元/年</td></tr>
+      <tr><td>市区楼顶大牌</td><td>主干道楼顶</td><td>28 万–45 万元/年</td></tr>
+      <tr><td>高速 LED 大屏</td><td>收费站顶面 80㎡，整租</td><td>43.58 万元/年</td></tr>
+      <tr><td>公交站台广告位</td><td>44 个站台整租</td><td>23.2 万元/年</td></tr>
+      <tr><td>路名牌广告位</td><td>160 个整租</td><td>13.9 万元/年</td></tr>
+      <tr><td>机场高速高空品牌牌</td><td>16m×8m 三面翻</td><td>68 万–82 万元/年</td></tr>
+      <tr><td>百度品牌专区</td><td>搜索首页品牌固定位</td><td>3 万–15 万元/月（36 万–180 万元/年）</td></tr>
+      <tr><td>抖音开屏</td><td>按天买断</td><td>10 万–50 万元/天</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>一年下来各差多少钱</h3>
+    <p class="small">按常见投放强度折算成年费，与本系统首年投入正面对比。线上投流按行业常见的月度预算折算，广告位按公开年费。</p>
+    <div class="scroll">
+    <table>
+      <tr><th>方式</th><th>一年费用</th><th>钱花出去留下什么</th></tr>
+      <tr><td>小红书聚光</td><td><strong>18 万–36 万元/年</strong><br><span class="small">月 1.5 万–3 万 × 12</span></td><td>曝光和点击数据，停投归零</td></tr>
+      <tr><td>百度推广</td><td><strong>10.8 万–36 万元/年</strong><br><span class="small">月 0.9 万–3 万 × 12</span></td><td>搜索流量，停投归零</td></tr>
+      <tr><td>抖音投流</td><td><strong>约 18 万元/年</strong><br><span class="small">日预算 500 元 × 365</span></td><td>刷视频时看到的广告流量，停投归零</td></tr>
+      <tr><td>微信朋友圈广告</td><td><strong>约 36 万元/年</strong><br><span class="small">日预算 1,000 元 × 365</span></td><td>朋友圈里的广告曝光，停投归零</td></tr>
+      <tr><td>一块市区楼顶广告牌</td><td><strong>28 万–45 万元/年</strong></td><td>品牌曝光，看不到客户是谁</td></tr>
+      <tr><td>一块高速 LED 大屏</td><td><strong>43.58 万元/年</strong></td><td>品牌曝光，看不到客户是谁</td></tr>
+      <tr><td>本系统（轻量首年）</td><td><strong>18.5 万元/首年</strong></td><td>系统加上客户名单、意向词、地域规则，都留在自己公司</td></tr>
+      <tr><td>本系统（标准首年）</td><td><strong>56.8 万元/首年</strong></td><td>同上</td></tr>
+      <tr><td>本系统（规模化首年）</td><td><strong>126.5 万元/首年</strong></td><td>同上</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="hl">同样一年十几万到几十万的预算，投流买到的是流量，广告牌买到的是曝光，两者停投就没了。这套系统买到的是一套装在自己公司、能反复用的工具，客户名单和规则逐年沉淀。这就是杠杆和消耗的区别。</div>
+
+  <div class="card">
+    <h3>价格数据来源</h3>
+    <ol class="small">
+      <li>小红书：卓博科技《2026 小红书广告收费全攻略》；TheRedScroll《小红书广告怎么投才划算》（引小红书聚光平台文档、2022 年平台案例）。</li>
+      <li>抖音：多面手《2026 年抖音广告投放指南》；广告咖《抖音引流推广怎么做》。</li>
+      <li>百度：百度营销官方《百度推广要花多少钱》《百度推广收费标准及费用预估》；三把火《搜索引擎广告的投放成本是多少》。</li>
+      <li>微信：腾讯广告微信广告产品页、腾讯客服广告收费说明（2026 年 10 月核实）；《2026 年微信广告收费标准详解》。</li>
+      <li>户外广告位：安徽媒体网户外媒体挂牌价；四川省公共资源交易信息网 2026 年广告位租赁权拍卖公告；字工场《2026 广州高空 logo 广告牌报价大全》。</li>
+      <li>预存门槛：小红书聚光、巨量引擎、百度推广、微信广告的开户规则与代理商公开说明，2026 年公开资料。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">06</span>竞争壁垒</h2>
+  <p class="sec-desc">技术本身不是壁垒，这一点很明确。真正难被复制的是下面三件事。</p>
+  <div class="steps">
+    <div class="step"><div class="n">壁垒 01</div><div class="t">数据越用越值钱</div><div class="d">意向词、地域规则、成交记录都留在自己的系统里。用得越久判断越准，别人从零开始，追不上。</div></div>
+    <div class="step"><div class="n">壁垒 02</div><div class="t">只做农产品，更懂行</div><div class="d">我们知道哪些地方爱吃腊味、什么季节该推什么货、客户会问哪些话。通用工具不懂这些，我们懂。</div></div>
+    <div class="step"><div class="n">壁垒 03</div><div class="t">整条链打通</div><div class="d">从找线索、去触达、到成交，再把成交结果用到下一次，整条数据链是自己的。只做某一个环节的工具，没法把这条链接起来。</div></div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">07</span>合规与风险</h2>
+  <p class="sec-desc">数据获取走两条路径，各自边界清楚：模拟人工浏览采集，或购买官方接口数据。都不抓非公开接口数据。</p>
+  <div class="card">
+    <h3>路径一：模拟人工浏览采集</h3>
+    <div class="scroll">
+    <table>
+      <tr><th>环节</th><th>怎么做</th></tr>
+      <tr><td>采集</td><td>一台电脑模拟人工操作：搜索关键词、点开视频、翻看评论、页面截图。</td></tr>
+      <tr><td>提取</td><td>对截图做文字识别，提取出评论文字与公开地域信息，结构化后写入自己的数据库留存。</td></tr>
+      <tr><td>分析</td><td>用官方账号对库里的数据做意向分析，分出 A / B / C 类。</td></tr>
+      <tr><td>触达</td><td>再通过官方账号联系平台客户，给他发一条推文。</td></tr>
+      <tr><td>边界</td><td>只处理页面上公开可见的内容，不调用非公开接口，不做高并发抓取。</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>路径二：购买官方接口数据</h3>
+    <div class="scroll">
+    <table>
+      <tr><th>环节</th><th>怎么做</th></tr>
+      <tr><td>采购</td><td>向第三方数据服务方购买合规授权的评论数据接口。</td></tr>
+      <tr><td>接入</td><td>通过 API 把数据持续灌入自己的数据库，与路径一的数据合并留存。</td></tr>
+      <tr><td>边界</td><td>只采购有明确授权、来源可追溯的数据；按授权范围使用，不转售原始数据。</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="tip">两条路径的边界和预算单独核算：路径一主要是一台电脑加账号与 IP 的成本；路径二是按数据量付费的采购成本。必要时用 IP 池、增加账号，这是最后手段。具体金额见预算章节。</div>
+  <div class="figure">
+    <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" role="img">
+      <title>截图识别的数据获取方式</title>
+      <desc>搜索关键词、打开视频、查看评论、截图、文字识别、写入数据库</desc>
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="45" y="30" width="150" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+      <text x="120" y="52" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C">搜索关键词</text>
+      <path d="M197 52L235 52" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar2)"/>
+      <rect x="237" y="30" width="150" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+      <text x="312" y="52" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C">打开视频</text>
+      <path d="M389 52L427 52" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar2)"/>
+      <rect x="429" y="30" width="150" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+      <text x="504" y="52" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C">查看评论</text>
+      <path d="M504 76L504 108" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar2)"/>
+      <rect x="429" y="112" width="150" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+      <text x="504" y="134" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041">页面截图</text>
+      <path d="M427 134L389 134" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar2)"/>
+      <rect x="237" y="112" width="150" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+      <text x="312" y="134" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041">文字识别</text>
+      <path d="M235 134L197 134" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar2)"/>
+      <rect x="45" y="112" width="150" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+      <text x="120" y="134" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041">写入数据库</text>
+      <text x="340" y="186" text-anchor="middle" font-size="12" fill="#6b7280">模拟人工浏览公开页面，只读取页面上能看到的内容</text>
+    </svg>
+  </div>
+  <div class="card">
+    <h3>两条路径都要守的规矩</h3>
+    <ol>
+      <li><strong>速度像人：</strong>路径一的操作频率按人工节奏设置，加上限和异常停机，不做高并发抓取。</li>
+      <li><strong>官方账号触达：</strong>用企业官方账号沟通，推文标明商业身份，保留退订入口和沟通记录。</li>
+      <li><strong>数据留在自己库里：</strong>无论哪条路径，数据都写入客户自己的数据库，不转售原始数据。</li>
+      <li><strong>客户协议：</strong>和采购系统的客户约定用途边界、禁止事项和责任划分，所有操作留日志。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">08</span>实施路线</h2>
+  <p class="sec-desc">外包团队按阶段交付，每一步都能单独验收。</p>
+  <div class="steps">
+    <div class="step"><div class="n">第一步 · 2 个月</div><div class="t">做出能用的系统</div><div class="d">单平台跑通：关键词发现、评论采集、意向判断、线索看板。拿到第一批可跟进的线索。</div></div>
+    <div class="step"><div class="n">第二步 · 3 个月</div><div class="t">把链路补齐</div><div class="d">加上多平台、官方账号推文、成交回流和合规设计，在真实客户环境里试用，跑出可复述的成交案例。</div></div>
+    <div class="step"><div class="n">第三步 · 6 个月</div><div class="t">做成可交付的产品</div><div class="d">完成私有化部署包、权限、运维文档和标准报价，形成交付流程，开始卖给客户并部署到他们自己的公司。</div></div>
+  </div>
+  <div class="tip">国内服务器必须完成 ICP 备案，通常 20–30 个工作日。这段时间要提前算进第一步，否则会出现系统做好了却上不了线。</div>
+</section>
+
+<section id="s9">
+  <h2><span class="n">09</span>资源与预算</h2>
+  <p class="sec-desc">每一项按中间档给出单一金额，便于直接加总核对。开发费用按岗位拆解，月度费用按月或按年标明。</p>
+
+  <div class="card">
+    <h3>一、开发费用（一次性）</h3>
+    <div class="scroll">
+    <table>
+      <tr><th>费用项</th><th>轻量验证</th><th>标准启动</th><th>规模化</th></tr>
+      <tr><td>项目周期</td><td>2 个月</td><td>3 个月</td><td>6 个月</td></tr>
+      <tr><td>产品设计</td><td>1.5 万</td><td>3 万</td><td>5 万</td></tr>
+      <tr><td>UI 设计</td><td>1 万</td><td>2 万</td><td>3 万</td></tr>
+      <tr><td>前端开发</td><td>2 万</td><td>5 万</td><td>10 万</td></tr>
+      <tr><td>后端开发</td><td>2.5 万</td><td>6 万</td><td>12 万</td></tr>
+      <tr><td>接口开发</td><td>1 万</td><td>3 万</td><td>6 万</td></tr>
+      <tr><td>人工成本（开发团队之外）<br><span class="small">项目管理、测试、部署实施</span></td><td>1.5 万</td><td>4 万</td><td>9 万</td></tr>
+      <tr><td><strong>开发费用小计</strong></td><td><strong>9.5 万元（一次性）</strong></td><td><strong>23 万元（一次性）</strong></td><td><strong>45 万元（一次性）</strong></td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>二、本地计算卡（一次性硬件）</h3>
+    <div class="scroll">
+    <table>
+      <tr><th>费用项</th><th>轻量验证</th><th>标准启动</th><th>规模化</th></tr>
+      <tr><td>本地模型显卡<br><span class="small">跑文字识别与意向判断</span></td><td>1 张 / 2 万</td><td>2 张 / 5 万</td><td>4 张 / 10 万</td></tr>
+      <tr><td>备案服务费<br><span class="small">资料整理与提交的人工费</span></td><td>0.2 万</td><td>0.2 万</td><td>0.3 万</td></tr>
+      <tr><td><strong>硬件与备案小计</strong></td><td><strong>2.2 万元（一次性）</strong></td><td><strong>5.2 万元（一次性）</strong></td><td><strong>10.3 万元（一次性）</strong></td></tr>
+    </table>
+    </div>
+    <p class="small" style="margin-top:12px">ICP 备案本身不收费，这里列的是人工服务费。备案周期 20–30 个工作日，需要提前排进项目计划。</p>
+  </div>
+
+  <div class="card">
+    <h3>三、月度运营费用</h3>
+    <div class="scroll">
+    <table>
+      <tr><th>费用项</th><th>轻量验证</th><th>标准启动</th><th>规模化</th></tr>
+      <tr><td>云服务器（按台）</td><td>2核4G，1 台<br>400 元/台/月 = 400 元/月</td><td>4核8G，2 台<br>800 元/台/月 = 1,600 元/月</td><td>8核16G，3 台<br>1,500 元/台/月 = 4,500 元/月</td></tr>
+      <tr><td>磁盘存储</td><td>500GB × 0.5 元/GB<br>= 250 元/月</td><td>2TB × 0.5 元/GB<br>= 1,000 元/月</td><td>8TB × 0.5 元/GB<br>= 4,000 元/月</td></tr>
+      <tr><td>AI 模型与接口<br><span class="small">本地模型为主，接口按量</span></td><td>500 元/月</td><td>2,000 元/月</td><td>6,000 元/月</td></tr>
+      <tr><td>域名</td><td>.com 100 元/年</td><td>.com 200 元/年</td><td>.com 200 元/年</td></tr>
+      <tr><td>SSL 证书</td><td>DV 500 元/年</td><td>OV 3,000 元/年</td><td>EV 1 万/年</td></tr>
+      <tr><td>IP 地址</td><td>1,500 元/月</td><td>5,000 元/月</td><td>1.5 万/月</td></tr>
+      <tr><td>数据采购<br><span class="small">路径二，按数据量</span></td><td>0 元（暂不采购）</td><td>2,000 元/月</td><td>5,000 元/月</td></tr>
+      <tr><td>月度运维人工<br><span class="small">专职或兼职运维</span></td><td>3,000 元/月（兼职）</td><td>1.2 万/月（1 人）</td><td>2.4 万/月（2 人）</td></tr>
+      <tr><td><strong>月度合计</strong></td><td><strong>5,700 元/月</strong></td><td><strong>2.39 万/月</strong></td><td><strong>5.94 万/月</strong></td></tr>
+    </table>
+    </div>
+    <p class="small" style="margin-top:12px">域名和证书按年付费，其余按月。AI 接口按月结算，本地模型成本已计入计算卡。数据采购只在启用路径二时发生。</p>
+  </div>
+
+  <div class="card">
+    <h3>四、首年总投入</h3>
+    <div class="scroll">
+    <table>
+      <tr><th>口径</th><th>轻量验证</th><th>标准启动</th><th>规模化</th></tr>
+      <tr><td>开发费用</td><td>9.5 万</td><td>23 万</td><td>45 万</td></tr>
+      <tr><td>硬件与备案</td><td>2.2 万</td><td>5.2 万</td><td>10.3 万</td></tr>
+      <tr><td>月度运营 × 12 个月</td><td>6.8 万/首年</td><td>28.6 万/首年</td><td>71.2 万/首年</td></tr>
+      <tr><td><strong>首年合计</strong></td><td><strong>18.5 万元/首年</strong></td><td><strong>56.8 万元/首年</strong></td><td><strong>126.5 万元/首年</strong></td></tr>
+    </table>
+    </div>
+    <p class="small" style="margin-top:12px">首年合计 = 开发费用 + 硬件与备案 + 月度运营 × 12。三档均按 12 个月运营成本计算，便于横向比较。</p>
+  </div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
